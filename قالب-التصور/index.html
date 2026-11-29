@@ -80,16 +80,6 @@ svg text{font-family:"Thmanyah",sans-serif}
 .tl .t{flex:1;text-align:center;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:2px 10px;font-size:13.5px;line-height:1.6}
 .tlk{display:flex;gap:14px;justify-content:center;font-size:12.5px;color:var(--mute);margin:-6px 0 14px}
 .tlk i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-left:5px;vertical-align:-1px}
-.steps{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.step{flex:0 0 calc((100% - (var(--cw,4) - 1) * 10px) / var(--cw,4));background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 8px 10px;font-size:14px;line-height:1.5;position:relative}
-.step .ic{font-size:26px;display:block}
-.step .n{position:absolute;top:6px;right:8px;width:22px;height:22px;border-radius:50%;background:var(--pri);color:#fff;font-size:12px;line-height:22px;font-weight:700}
-@media (max-width:620px){.step{flex-basis:calc((100% - 10px)/2)}}
-/* seg tabs */
-.seg{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
-.seg button{padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:15px}
-.seg button.on{background:var(--pri);border-color:var(--pri);color:#fff}
-.pane{display:none}.pane.on{display:block}
 /* phones */
 .phones{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
 .fig{flex:0 1 232px;padding:12px 8px 12px;border-radius:16px}
@@ -137,7 +127,23 @@ svg text{font-family:"Thmanyah",sans-serif}
 .stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 .stats div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:6px 14px;font-size:14px}
 .stats b{font-size:18px}
-.later{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}.later .card{flex:0 0 calc((100% - 36px)/4)}@media (max-width:640px){.later .card{flex-basis:calc((100% - 12px)/2)}}
+.urow{display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:5px 8px;text-align:right}
+.urow div{display:flex;flex-direction:column;line-height:1.35}
+.urow small{font-size:10px;color:var(--mute)}
+.urow b{font-size:12px;font-weight:500;direction:ltr;text-align:right}
+.bdg{font-size:10px;font-weight:700;border-radius:999px;padding:0 8px;border:1px solid;white-space:nowrap}
+.bdg.g{color:var(--ok);border-color:var(--ok)}
+.bdg.o{color:var(--warn);border-color:var(--warn)}
+.bdg.r{color:var(--bad);border-color:var(--bad)}
+.av{width:54px;height:54px;border-radius:50%;background:color-mix(in srgb,var(--pri) 35%,var(--bg2));display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto}
+.dch{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.dch span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px}
+.apps{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:8px}
+.app{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px}
+.app span{position:relative;width:54px;height:54px;border-radius:15px;background:color-mix(in srgb,var(--pri) 35%,var(--bg2));border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:27px}
+.app em{position:absolute;top:-7px;right:-7px;width:21px;height:21px;border-radius:50%;background:var(--hl);color:var(--bg);font-style:normal;font-weight:900;font-size:12px;line-height:21px}
+.phone.soon{border-style:dashed}
+.phone.soon .apps{opacity:.4}
 /* decisions */
 .ok-list{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
 .ok-list div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:14px;line-height:1.5}
@@ -183,15 +189,8 @@ textarea{width:100%;min-height:80px;background:var(--bg2);color:var(--text);bord
   <div class="note">النموذج هنا باسم «اسم المنصة الحقيقي» ، وأسماء الأشخاص وأرقامهم وهمية.</div>
 </section>
 
-<!-- 2 الحسابات والصلاحيات : بطاقة لكل حساب ، الترتيب من الزائر إلى المنشئ آخراً -->
+<!-- 2 الهيكل : رسم بخطوط من فوق لتحت ، والخط الأحمر المنقّط يبيّن ما لا يلتقي. للمنصة بوحدة واحدة فقط يُحذف هذا القسم وعنوانه من titles -->
 <section class="page" id="p2">
-  <h1>كل حساب يرى <span class="hl">مهامه</span> فقط</h1>
-  <div class="roles" id="roles"></div>
-  <div class="note">المنشئ هو صاحب المنصة والدعم الفني ، وحسابه موجود في كل منصات «بصمة».</div>
-</section>
-
-<!-- 3 الهيكل : رسم بخطوط من فوق لتحت ، والخط الأحمر المنقّط يبيّن ما لا يلتقي. للمنصة بوحدة واحدة فقط يُحذف هذا القسم وعنوانه من titles -->
-<section class="page" id="p3">
   <h1>كل وحدة <span class="hl">مستقلة</span></h1>
   <div class="diagram">
     <svg viewBox="0 0 600 530" role="img" aria-label="شجرة الهيكل">
@@ -225,37 +224,35 @@ textarea{width:100%;min-height:80px;background:var(--bg2);color:var(--text);bord
   </div>
 </section>
 
-<!-- 4 رحلة كل حساب : خطوات مرقّمة بلا أسهم -->
+<!-- 3 الحسابات والصلاحيات : بطاقة لكل حساب ، الترتيب من الأعلى : المنشئ أولاً والأدنى آخراً -->
+<section class="page" id="p3">
+  <h1>كل حساب يرى <span class="hl">مهامه</span> فقط</h1>
+  <div class="roles" id="roles"></div>
+  <div class="note">المنشئ هو صاحب المنصة والدعم الفني ، وحسابه موجود في كل منصات «بصمة».</div>
+</section>
+
+<!-- 4 رحلة كل حساب : نفس ترتيب الحسابات ، من الأعلى -->
 <section class="page" id="p4">
   <h1>رحلة كل حساب <span class="hl">خطوة خطوة</span></h1>
   <div class="tlk"><span><i style="background:var(--ok)"></i>البداية</span><span><i style="background:var(--pri)"></i>الخطوات</span><span><i style="background:var(--warn)"></i>النهاية</span></div>
   <div id="journeys" class="jgrid"></div>
 </section>
 
-<!-- 5 الشاشات : تبويب لكل حساب ، وتحت كل جوال سطران : يرى + يضغط -->
+<!-- 5 البيانات والخصوصية : جوال فيه بطاقة مستخدم وهمي وشارة بجانب كل بند تقول من يراه ، ومفتاح الألوان تحته ، ثم شارات الدخول وما يُحفظ خارج المنصة -->
 <section class="page" id="p5">
-  <h1>شاشات كل <span class="hl">حساب</span></h1>
-  <p class="sub">رسوم تقريبية ، وكل الأسماء والأرقام وهمية.</p>
-  <div class="seg" id="seg"></div>
-  <div id="panes"></div>
-</section>
-
-<!-- 6 البيانات والخصوصية : 6 بطاقات أيقونات -->
-<section class="page" id="p6">
   <h1>بيانات <span class="hl">قليلة</span> وخصوصية واضحة</h1>
-  <div class="grid g3" id="datacards"></div>
+  <div class="card fig" style="max-width:260px;margin:0 auto"><h4>بطاقة مستخدم</h4><div id="dphone"></div><div class="lg"><span><i style="background:var(--ok)"></i>الكل</span><span><i style="background:var(--warn)"></i>بصلاحية</span><span><i style="background:var(--bad)"></i>مخفي</span></div></div>
+  <div class="dch" id="dch"></div>
 </section>
 
-<!-- 7 الإصدار : خطوات المرحلة الأولى + بطاقات «بعد الإصدار الأول» -->
-<section class="page" id="p7">
+<!-- 6 الإصدار : جوالان ، الأول للإصدار الأول بأيقونات تطبيقات مرقّمة ، والثاني باهت «قريباً» ، بلا خط زمني -->
+<section class="page" id="p6">
   <h1>نبدأ <span class="hl">بالأساس</span> ثم نتوسّع</h1>
-  <div class="steps" id="phases" style="--cw:4"></div>
-  <h2>بعد الإصدار الأول</h2>
-  <div class="later" id="later"></div>
+  <div class="phones" id="rel"></div>
 </section>
 
-<!-- 8 القرارات : المحسوم شارات ، والبطاقات للجديد فقط ، وبطاقة الاعتماد -->
-<section class="page" id="p8">
+<!-- 7 القرارات : المحسوم شارات ، والبطاقات للجديد فقط ، وبطاقة الاعتماد -->
+<section class="page" id="p7">
   <h1>قرارات <span class="hl">محسومة</span> قبل البناء</h1>
   <h2>ما حُسم</h2>
   <div class="card"><div class="ok-list" id="okl"></div></div>
@@ -280,36 +277,28 @@ var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelect
 
 /* ================= البيانات : هذا الجزء وحده يتغير من منصة لمنصة ================= */
 /* الصفحات : لحذف صفحة أو دمجها احذف قسمها من الأعلى وعنوانها من titles ، والباقي يتبع تلقائياً */
-var titles=["نبذة","الحسابات","الهيكل","الرحلات","الشاشات","البيانات","الإصدار","القرارات"];
+var titles=["نبذة","الهيكل","الحسابات","الرحلات","البيانات","الإصدار","القرارات"];
 var NP=titles.length;
 var STORE="tsw-";   /* بادئة الحفظ المحلي : غيّرها لاسم المنصة */
 var ROUND=1;        /* رقم جولة القرارات : يزيد كل مرة تُسأل قرارات جديدة */
 
-/* الحسابات : الزائر أولاً ، ثم المستفيد ، ثم الأعلى فالأعلى ، والمنشئ آخراً */
+/* الحسابات : من الأعلى ، المنشئ أولاً والأدنى آخراً */
 var roles=[
- {i:"👀",n:"الزائر",s:"بلا حساب",y:[["🌐","التعريف بالمنصة"],["🔑","الدخول"]],no:["كل البيانات"]},
+ {i:"🛠️",n:"المنشئ",s:"نطاقه: كل شيء",y:[["🛠️","إنشاء كل شيء"],["🧰","دعم أي حساب"],["🗑️","الحذف النهائي"]],no:["لا شيء"]},
  {i:"🙂",n:"المستفيد",s:"نطاقه: نفسه",y:[["📅","خطته"],["📊","إحصائياته"],["🔔","الإشعارات"],["⚙️","ملفه"]],no:["بيانات غيره","تعديل الصلاحيات"]},
- {i:"🛠️",n:"المنشئ",s:"نطاقه: كل شيء",y:[["🛠️","إنشاء كل شيء"],["🧰","دعم أي حساب"],["🗑️","الحذف النهائي"]],no:["لا شيء"]}
+ {i:"👀",n:"الزائر",s:"بلا حساب",y:[["🌐","التعريف بالمنصة"],["🔑","الدخول"]],no:["كل البيانات"]}
 ];
 /* الرحلات : [اسم الحساب , سطر كيف ينشأ حسابه , عدد الخطوات في الصف , [[أيقونة , خطوة]...]] */
 var journeys=[
- ["الزائر","لا حساب له بعد.",3,[["🌐","يفتح الرابط"],["👀","يقرأ التعريف"],["🔑","يدخل بحساب جوجل"]]],
+ ["المنشئ","حسابه خاص بك ، ونفسه في كل المنصات.",3,[["🔑","يدخل بحسابه"],["🛠️","ينشئ ويضبط"],["🧰","يدعم أي حساب"]]],
  ["المستفيد","حسابه ينشأ بالدخول بحساب جوجل.",4,[["🔑","يدخل"],["📅","يرى خطته"],["✅","ينجز مهمته"],["📊","يتابع تقدمه"]]],
- ["المنشئ","حسابه خاص بك ، ونفسه في كل المنصات.",3,[["🔑","يدخل بحسابه"],["🛠️","ينشئ ويضبط"],["🧰","يدعم أي حساب"]]]
+ ["الزائر","لا حساب له بعد.",3,[["🌐","يفتح الرابط"],["👀","يقرأ التعريف"],["🔑","يدخل بحساب جوجل"]]]
 ];
-/* الشاشات : لكل حساب قائمة [عنوان , محتوى الجوال , يرى , يضغط] ، وأنماط الجوال في CSS (row ، fld ، btn ، chip ، bar ، ring ، strip) */
-function row(a,b,c){return '<div class="row"><span>'+a+'</span>'+(b?'<span class="'+(c||"")+'">'+b+'</span>':'')+'</div>'}
-function bar(t,v){return '<div class="small" style="text-align:right">'+t+' '+v+'%</div><div class="bar"><b style="width:'+v+'%"></b></div>'}
-var S={
- visitor:[["الصفحة التعريفية",'<div class="big" style="font-size:26px">اسم المنصة</div><div class="small">سطر يعرّف المنصة</div>'+row("ميزة أولى")+row("ميزة ثانية")+'<div class="btn">دخول</div>',"اسم المنصة ومزاياها","دخول"]],
- member:[
-  ["الرئيسية",'<div class="small">خطتي اليوم</div>'+row("مهمة 1","✓","ck")+row("مهمة 2","الآن","hl")+row("مهمة 3","🔒")+'<div class="btn">ابدأ</div>',"خطوات اليوم","ابدأ"],
-  ["الإحصائيات",'<div class="small">إحصائياتي</div>'+bar("الإنجاز",85)+bar("الانضباط",90),"تقدمه","نسبة لتفاصيلها"]
- ],
- creator:[["الإدارة",'<div class="small">كل شيء</div>'+row("وحدة 1","3")+row("وحدة 2","5")+'<div class="btn">إنشاء</div>',"كل الوحدات","إنشاء ، أو دعم"]]
-};
-var tabs=[["visitor","الزائر"],["member","المستفيد"],["creator","المنشئ"]];
-var datacards=[["📝","ما يُحفظ","الاسم والبريد وما يدخله المستخدم"],["👁️","من يرى","كل حساب بياناته ونطاقه فقط"],["🙈","ما يُخفى","الهوية والجوال إلا عمّن له صلاحية"],["🔒","الدخول","حساب جوجل"],["🗑️","الحذف","ينتقل للمحذوفات ويُسترجع"],["🚫","لا يوجد","لا أموال ولا بيانات بنكية"]];
+/* البيانات : بطاقة مستخدم وهمي [عنوان , قيمة , من يراه : g للكل ، o بصلاحية ، r مخفي] */
+var U={av:"🙂",n:"أحمد المهري",rows:[["الاسم","أحمد المهري","g"],["المدينة","بريدة","g"],["البريد","a••@mail.com","o"],["الجوال","05••••432","o"],["الهوية","10••••432","r"]]};
+/* شارات : طريقة الدخول وما يُحفظ خارج المنصة */
+var dchips=[["🔑","الدخول بحساب جوجل"],["▶️","الفيديو في يوتيوب"],["📁","الملفات في درايف"]];
+/* الإصدار : الأول أيقونات مرقّمة ، والثاني «قريباً» */
 var phases=[["🔑","الدخول"],["📅","الخطة"],["📊","الإحصائيات"],["🔔","الإشعارات"]];
 var later=[["📱","تطبيق"],["🤖","ذكاء اصطناعي"],["📞","اتصال"],["🧩","ميزات أخرى"]];
 /* المحسوم : شارات قصيرة تُنقل إليها كل قرار اعتُمد */
@@ -346,16 +335,12 @@ $("#journeys").innerHTML=journeys.map(function(j){
   return '<div class="jr"><h3>رحلة '+j[0]+'</h3><div class="small">'+j[1]+'</div><ol class="tl">'+j[3].map(function(s,i){return '<li><span class="d">'+(i+1)+'</span><span class="t">'+s[0]+' '+s[1]+'</span></li>'}).join("")+'</ol></div>';
 }).join("");
 /* البيانات والإصدار */
-$("#datacards").innerHTML=datacards.map(function(c){return '<div class="card"><div class="big">'+c[0]+'</div><b>'+c[1]+'</b><br>'+c[2]+'</div>'}).join("");
-$("#phases").innerHTML=phases.map(function(t,i){return '<div class="step"><span class="n">'+(i+1)+'</span><span class="ic">'+t[0]+'</span>'+t[1]+'</div>'}).join("");
-$("#later").innerHTML=later.map(function(t){return '<div class="card"><div class="big" style="font-size:30px">'+t[0]+'</div>'+t[1]+'</div>'}).join("");
-/* الشاشات */
-function phone(inner){return '<div class="phone"><span class="tag">تصميم تقريبي</span><div class="scr">'+inner+'</div></div>'}
-$("#seg").innerHTML=tabs.map(function(t,i){return '<button data-t="'+t[0]+'"'+(i===0?' class="on"':'')+'>'+t[1]+'</button>'}).join("");
-$("#panes").innerHTML=tabs.map(function(t,i){
-  return '<div class="pane'+(i===0?' on':'')+'" data-t="'+t[0]+'"><div class="phones">'+S[t[0]].map(function(s){return '<div class="card fig"><h4>'+s[0]+'</h4>'+phone(s[1])+'<p>👁️ '+s[2]+'<br>👆 '+s[3]+'</p></div>'}).join("")+'</div></div>';
-}).join("");
-$("#seg").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;$$("#seg button").forEach(function(x){x.classList.toggle("on",x===b)});$$("#panes .pane").forEach(function(p){p.classList.toggle("on",p.getAttribute("data-t")===b.getAttribute("data-t"))})});
+function phone(inner,cls){return '<div class="phone'+(cls?' '+cls:'')+'"><span class="tag">تصميم تقريبي</span><div class="scr">'+inner+'</div></div>'}
+var BT={g:"الكل",o:"بصلاحية",r:"مخفي"};
+$("#dphone").innerHTML=phone('<div class="av">'+U.av+'</div><b>'+U.n+'</b>'+U.rows.map(function(r){return '<div class="urow"><div><small>'+r[0]+'</small><b>'+r[1]+'</b></div><span class="bdg '+r[2]+'">'+BT[r[2]]+'</span></div>'}).join(""));
+$("#dch").innerHTML=dchips.map(function(c){return '<span>'+c[0]+' '+c[1]+'</span>'}).join("");
+function apps(a,n){return '<div class="apps">'+a.map(function(t,i){return '<div class="app"><span>'+t[0]+(n?'<em>'+(i+1)+'</em>':'')+'</span>'+t[1]+'</div>'}).join("")+'</div>'}
+$("#rel").innerHTML='<div class="card fig"><h4>الإصدار الأول</h4>'+phone(apps(phases,1))+'</div><div class="card fig"><h4>الإصدار الثاني</h4>'+phone('<div class="big" style="font-size:22px">قريباً</div>'+apps(later,0),"soon")+'</div>';
 
 /* القرارات */
 $("#okl").innerHTML=done.map(function(d){return '<div><b>✓</b> '+d+'</div>'}).join("");
