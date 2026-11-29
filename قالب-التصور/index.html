@@ -66,9 +66,20 @@ svg text{font-family:"Thmanyah",sans-serif}
 .chips2{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
 .chips2 span{border:1px solid color-mix(in srgb,var(--bad) 55%,transparent);color:var(--bad);border-radius:999px;padding:1px 10px;font-size:13px}
 /* steps */
-.jr{margin-bottom:22px}
-.jr h3{font-size:18px;color:var(--hl)}
-.jr .small{margin-bottom:10px}
+.jgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.jr{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 12px 4px;box-shadow:var(--shadow)}
+.jr h3{font-size:17px;color:var(--hl)}
+.jr .small{margin-bottom:10px;font-size:13px}
+.tl{list-style:none;margin:0 auto;padding:0;max-width:250px;text-align:right}
+.tl li{position:relative;padding:0 36px 9px 0;min-height:30px;display:flex;align-items:flex-start}
+.tl li::before{content:"";position:absolute;right:12px;top:14px;bottom:-14px;width:3px;background:var(--pri)}
+.tl li:last-child::before{display:none}
+.tl .d{position:absolute;right:0;top:0;width:27px;height:27px;border-radius:50%;background:var(--pri);color:#fff;font-weight:700;font-size:12.5px;display:flex;align-items:center;justify-content:center;z-index:1}
+.tl li:first-child .d{background:var(--ok)}
+.tl li:last-child .d{background:var(--warn);color:#fff}
+.tl .t{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:2px 10px;font-size:13.5px;line-height:1.6}
+.tlk{display:flex;gap:14px;justify-content:center;font-size:12.5px;color:var(--mute);margin:-6px 0 14px}
+.tlk i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-left:5px;vertical-align:-1px}
 .steps{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .step{flex:0 0 calc((100% - (var(--cw,4) - 1) * 10px) / var(--cw,4));background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 8px 10px;font-size:14px;line-height:1.5;position:relative}
 .step .ic{font-size:26px;display:block}
@@ -217,7 +228,8 @@ textarea{width:100%;min-height:80px;background:var(--bg2);color:var(--text);bord
 <!-- 4 رحلة كل حساب : خطوات مرقّمة بلا أسهم -->
 <section class="page" id="p4">
   <h1>رحلة كل حساب <span class="hl">خطوة خطوة</span></h1>
-  <div id="journeys"></div>
+  <div class="tlk"><span><i style="background:var(--ok)"></i>البداية</span><span><i style="background:var(--pri)"></i>الخطوات</span><span><i style="background:var(--warn)"></i>النهاية</span></div>
+  <div id="journeys" class="jgrid"></div>
 </section>
 
 <!-- 5 الشاشات : تبويب لكل حساب ، وتحت كل جوال سطران : يرى + يضغط -->
@@ -331,7 +343,7 @@ $("#roles").innerHTML=roles.map(function(r){
 }).join("");
 /* الرحلات */
 $("#journeys").innerHTML=journeys.map(function(j){
-  return '<div class="jr"><h3>رحلة '+j[0]+'</h3><div class="small">'+j[1]+'</div><div class="steps" style="--cw:'+j[2]+'">'+j[3].map(function(s,i){return '<div class="step"><span class="n">'+(i+1)+'</span><span class="ic">'+s[0]+'</span>'+s[1]+'</div>'}).join("")+'</div></div>';
+  return '<div class="jr"><h3>رحلة '+j[0]+'</h3><div class="small">'+j[1]+'</div><ol class="tl">'+j[3].map(function(s,i){return '<li><span class="d">'+(i+1)+'</span><span class="t">'+s[0]+' '+s[1]+'</span></li>'}).join("")+'</ol></div>';
 }).join("");
 /* البيانات والإصدار */
 $("#datacards").innerHTML=datacards.map(function(c){return '<div class="card"><div class="big">'+c[0]+'</div><b>'+c[1]+'</b><br>'+c[2]+'</div>'}).join("");
